@@ -530,7 +530,7 @@ class MainViewModel : ViewModel() {
                             val jsonTrackData = emp.optString("json_trackdata")
                             var faceRegistered = false
                             var faceId: Long? = null
-                            if (jsonTrackData != null) {
+                            if (jsonTrackData != "null") {
                                 faceRegistered = true
 //                                faceMapEntities.add(
 //                                    FaceMapEntity(
@@ -597,7 +597,11 @@ class MainViewModel : ViewModel() {
                         val jsonTrackDataFiles = mutableListOf<File>()
                         for (emp in allEmployees) {
                             val jsonTrackData = emp.optString("json_trackdata")
-                            if (jsonTrackData != null) {
+                            Log.d(
+                                "SyncNowFull",
+                                "json_trackdata $jsonTrackData"
+                            )
+                            if (jsonTrackData != "null") {
                                 val fileName = "emp_${emp.optInt("id")}_trackdata.json"
                                 val file = File(context.filesDir, fileName)
                                 file.writeText(jsonTrackData)
