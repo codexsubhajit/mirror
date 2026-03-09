@@ -150,7 +150,7 @@ class LoginViewModel : ViewModel() {
                     val jsonBody = JSONObject()
                     jsonBody.put("phone_number", phone)
                     com.example.modernandroidui.session.SessionManager.savePhoneNumber(context, phone)
-                    jsonBody.put("is_mirror", false)
+                    jsonBody.put("is_mirror", true)
                     conn.outputStream.use { it.write(jsonBody.toString().toByteArray()) }
                     val response = if (conn.responseCode in 200..299) {
                         conn.inputStream.bufferedReader().readText()

@@ -16,7 +16,8 @@ object CommonAttendanceApi {
         attendancePayloads: List<Map<String, Any>>
     ): Pair<Boolean, String?> = withContext(Dispatchers.IO) {
         val client = OkHttpClient()
-        val url = "https://app.nithrapeople.com/api/mark-attendance"
+        //val url = "https://app.nithrapeople.com/api/mark-attendance"
+        val url = "https://gqmvukl4w2.execute-api.ap-south-1.amazonaws.com/production/common-api-attendance-store"
         val mediaType = "application/json".toMediaTypeOrNull()
         val batchSize = 8
         val responses = mutableListOf<String>()
@@ -33,7 +34,7 @@ object CommonAttendanceApi {
                     jsonArray.put(obj)
                 }
                 Log.d("CommonAttendanceApi", "Batch upload $jsonArray")
-
+                Log.d("CommonAttendanceApi", "url $url")
                 val body = RequestBody.create(mediaType, jsonArray.toString())
                 val request = Request.Builder()
                     .url(url)
